@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>课程设计 - AI研学旅游课程与线路设计系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-card h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-card h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .result-content {
+            flex: 1;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 400px;
+            max-height: 600px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #999;
+            text-align: center;
+        }
+
+        .placeholder-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .copy-btn {
+            margin-top: 15px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .copy-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .principles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .principle-item {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #667eea;
+        }
+
+        .principle-item .icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .principle-item .label {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>AI研学旅游课程与线路设计系统</h1>
+                        <nav>
+                <ul>
+                    <li><a href="/">首页</a></li>
+                    <li><a href="/course_design">课程设计</a></li>
+                    <li><a href="/line_design">线路设计</a></li>
+                    <li><a href="/manuals">手册生成</a></li>
+                    <li id="userManagementLink" style="display: none;"><a href="/user_management">用户管理</a></li>
+                    <li><a href="/settings">系统设置</a></li>
+                    <li><a href="/logout">登出</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="form-card">
+                <h2>课程设计</h2>
+                
+                <div class="principles">
+                    <div class="principle-item">
+                        <div class="icon">📚</div>
+                        <div class="label">教育性</div>
+                    </div>
+                    <div class="principle-item">
+                        <div class="icon">🔬</div>
+                        <div class="label">实践性</div>
+                    </div>
+                    <div class="principle-item">
+                        <div class="icon">🛡️</div>
+                        <div class="label">安全性</div>
+                    </div>
+                </div>
+
+                <form id="courseForm">
+                    <div class="form-group">
+                        <label for="theme">研学主题 *</label>
+                        <input type="text" id="theme" name="theme" placeholder="例如：清洁能源探索、传统文化体验" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age_group">适宜年龄段 *</label>
+                        <select id="age_group" name="age_group" required>
+                            <option value="">请选择年龄段</option>
+                            <option value="PRIMARY">小学</option>
+                            <option value="JUNIOR">初中</option>
+                            <option value="SENIOR">高中</option>
+                            <option value="UNIVERSITY">大学</option>
+                            <option value="ADULT">成人</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="duration">课程时长 *</label>
+                        <input type="text" id="duration" name="duration" placeholder="例如：3天2夜、半天" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">授课地点 *</label>
+                        <input type="text" id="location" name="location" placeholder="例如：北京故宫、上海科技馆" required>
+                    </div>
+
+                    <button type="submit" class="btn" id="generateBtn">
+                        生成课程设计方案
+                    </button>
+                </form>
+            </div>
+
+            <div class="result-card">
+                <h2>生成结果</h2>
+                <div class="result-content" id="resultContent">
+                    <div class="placeholder">
+                        <div class="placeholder-icon">✨</div>
+                        <p>填写左侧表单，点击"生成课程设计方案"<br>AI将为您生成符合规范的课程设计</p>
+                    </div>
+                </div>
+                <div class="loading" id="loading">
+                    <div class="loading-spinner"></div>
+                    <p>正在生成课程设计方案...</p>
+                </div>
+                <button class="btn copy-btn" id="copyBtn" style="display: none;">
+                    复制结果
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const courseForm = document.getElementById('courseForm');
+        const resultContent = document.getElementById('resultContent');
+        const loading = document.getElementById('loading');
+        const copyBtn = document.getElementById('copyBtn');
+        const generateBtn = document.getElementById('generateBtn');
+
+        courseForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                theme: document.getElementById('theme').value,
+                age_group: document.getElementById('age_group').value,
+                duration: document.getElementById('duration').value,
+                location: document.getElementById('location').value
+            };
+
+            resultContent.style.display = 'none';
+            loading.style.display = 'block';
+            generateBtn.disabled = true;
+            copyBtn.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/generate_course', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    resultContent.innerHTML = data.prompt;
+                    resultContent.style.display = 'block';
+                    copyBtn.style.display = 'block';
+                } else {
+                    resultContent.innerHTML = '<p style="color: red;">生成失败，请重试</p>';
+                    resultContent.style.display = 'block';
+                }
+            } catch (error) {
+                resultContent.innerHTML = '<p style="color: red;">网络错误，请检查连接后重试</p>';
+                resultContent.style.display = 'block';
+            }
+
+            loading.style.display = 'none';
+            generateBtn.disabled = false;
+        });
+
+        copyBtn.addEventListener('click', () => {
+            const text = resultContent.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                copyBtn.textContent = '已复制！';
+                setTimeout(() => {
+                    copyBtn.textContent = '复制结果';
+                }, 2000);
+            });
+        });
+    </script>
+
+    <script>
+        async function loadCurrentUser() {
+            try {
+                const response = await fetch('/api/current_user');
+                const data = await response.json();
+
+                if (data.success && data.user.role === 'admin') {
+                    document.getElementById('userManagementLink').style.display = 'block';
+                }
+            } catch (error) {
+                console.error('获取用户信息失败:', error);
+            }
+        }
+
+        loadCurrentUser();
+    </script>
+</body>
+</html>

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手册生成 - AI研学旅游课程与线路设计系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        .manuals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .manual-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .manual-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .manual-card h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .manual-card .icon {
+            font-size: 28px;
+        }
+
+        .manual-card .description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .manual-card .features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .manual-card .features li {
+            padding: 8px 0;
+            color: #555;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .manual-card .features li::before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+
+        .result-section h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .result-content {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 300px;
+            max-height: 500px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #999;
+            text-align: center;
+        }
+
+        .placeholder-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .copy-btn {
+            margin-top: 15px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .copy-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .manual-type {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>AI研学旅游课程与线路设计系统</h1>
+                        <nav>
+                <ul>
+                    <li><a href="/">首页</a></li>
+                    <li><a href="/course_design">课程设计</a></li>
+                    <li><a href="/line_design">线路设计</a></li>
+                    <li><a href="/manuals">手册生成</a></li>
+                    <li id="userManagementLink" style="display: none;"><a href="/user_management">用户管理</a></li>
+                    <li><a href="/settings">系统设置</a></li>
+                    <li><a href="/logout">登出</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="manuals-grid">
+            <div class="manual-card">
+                <span class="manual-type">附录A</span>
+                <h2><span class="icon">📖</span> 指导手册</h2>
+                <p class="description">供研学旅游指导人员课程实施使用，包含课程目标、实施流程和安全提示等内容。</p>
+                <ul class="features">
+                    <li>课程名称与基本信息</li>
+                    <li>人员要求与配比</li>
+                    <li>课程目标与资源</li>
+                    <li>实施流程（导入、构建、体验、探究、分享、评估、拓展）</li>
+                    <li>安全提示与防护措施</li>
+                </ul>
+                <form id="guideManualForm">
+                    <div class="form-group">
+                        <label>课程名称 *</label>
+                        <input type="text" id="guide_name" placeholder="例如：清洁能源探索课程" required>
+                    </div>
+                    <div class="form-group">
+                        <label>课程主题 *</label>
+                        <input type="text" id="guide_theme" placeholder="例如：清洁能源" required>
+                    </div>
+                    <div class="form-group">
+                        <label>年龄段 *</label>
+                        <select id="guide_age_group" required>
+                            <option value="">请选择</option>
+                            <option value="PRIMARY">小学</option>
+                            <option value="JUNIOR">初中</option>
+                            <option value="SENIOR">高中</option>
+                            <option value="UNIVERSITY">大学</option>
+                            <option value="ADULT">成人</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>课程时长 *</label>
+                        <input type="text" id="guide_duration" placeholder="例如：3天2夜" required>
+                    </div>
+                    <div class="form-group">
+                        <label>授课地点 *</label>
+                        <input type="text" id="guide_location" placeholder="例如：某新能源企业" required>
+                    </div>
+                    <div class="form-group">
+                        <label>适宜季节 *</label>
+                        <input type="text" id="guide_season" placeholder="例如：春秋两季" required>
+                    </div>
+                    <button type="submit" class="btn">生成指导手册</button>
+                </form>
+            </div>
+
+            <div class="manual-card">
+                <span class="manual-type">附录B</span>
+                <h2><span class="icon">✏️</span> 研学手册</h2>
+                <p class="description">供参与者学习本课程使用，包含行前准备、学习材料、研学任务和评价体系。</p>
+                <ul class="features">
+                    <li>封面与前言</li>
+                    <li>行前准备（行为规范、安全教育、物品清单）</li>
+                    <li>学习材料（目的地介绍、知识准备）</li>
+                    <li>研学任务与日志</li>
+                    <li>研学评价（自我、小组、指导人员评价）</li>
+                    <li>拓展延伸活动</li>
+                </ul>
+                <form id="studyManualForm">
+                    <div class="form-group">
+                        <label>产品名称 *</label>
+                        <input type="text" id="study_line_name" placeholder="例如：齐鲁文化探秘七日行" required>
+                    </div>
+                    <div class="form-group">
+                        <label>目的地 *</label>
+                        <input type="text" id="study_destination" placeholder="例如：山东" required>
+                    </div>
+                    <div class="form-group">
+                        <label>研学天数 *</label>
+                        <input type="number" id="study_days" placeholder="例如：7" min="1" required>
+                    </div>
+                    <button type="submit" class="btn">生成研学手册</button>
+                </form>
+            </div>
+
+            <div class="manual-card">
+                <span class="manual-type">附录C</span>
+                <h2><span class="icon">📄</span> 产品说明书</h2>
+                <p class="description">旅行社用于产品发布，包含产品信息、行程安排和服务标准。</p>
+                <ul class="features">
+                    <li>单位信息</li>
+                    <li>产品信息（名称、特色、适宜对象）</li>
+                    <li>行程信息</li>
+                    <li>服务标准（费用包含/不包含）</li>
+                    <li>安全防控措施</li>
+                    <li>产品价格及预订方式</li>
+                </ul>
+                <form id="productManualForm">
+                    <div class="form-group">
+                        <label>单位名称 *</label>
+                        <input type="text" id="product_unit_name" placeholder="例如：某某旅行社" required>
+                    </div>
+                    <div class="form-group">
+                        <label>产品名称 *</label>
+                        <input type="text" id="product_name" placeholder="例如：齐鲁文化探秘七日行" required>
+                    </div>
+                    <div class="form-group">
+                        <label>目的地 *</label>
+                        <input type="text" id="product_destination" placeholder="例如：山东" required>
+                    </div>
+                    <div class="form-group">
+                        <label>出发地 *</label>
+                        <input type="text" id="product_origin" placeholder="例如：北京" required>
+                    </div>
+                    <div class="form-group">
+                        <label>结束地 *</label>
+                        <input type="text" id="product_end_location" placeholder="例如：北京" required>
+                    </div>
+                    <div class="form-group">
+                        <label>产品价格 *</label>
+                        <input type="text" id="product_price" placeholder="例如：3980元/人" required>
+                    </div>
+                    <button type="submit" class="btn">生成产品说明书</button>
+                </form>
+            </div>
+
+            <div class="manual-card">
+                <span class="manual-type">附录D</span>
+                <h2><span class="icon">📋</span> 工作手册</h2>
+                <p class="description">研学旅游服务团队成员使用，包含行程安排、供应商信息和工作表单。</p>
+                <ul class="features">
+                    <li>行程安排</li>
+                    <li>服务标准</li>
+                    <li>课程安排</li>
+                    <li>供应商信息</li>
+                    <li>工作表单（分车表、分房表、分桌表）</li>
+                    <li>人员信息</li>
+                    <li>服务保障与带队日志</li>
+                </ul>
+                <form id="workManualForm">
+                    <div class="form-group">
+                        <label>产品名称 *</label>
+                        <input type="text" id="work_line_name" placeholder="例如：齐鲁文化探秘七日行" required>
+                    </div>
+                    <div class="form-group">
+                        <label>使用者姓名 *</label>
+                        <input type="text" id="work_staff_name" placeholder="例如：张三" required>
+                    </div>
+                    <div class="form-group">
+                        <label>目的地 *</label>
+                        <input type="text" id="work_destination" placeholder="例如：山东" required>
+                    </div>
+                    <div class="form-group">
+                        <label>出发地 *</label>
+                        <input type="text" id="work_origin" placeholder="例如：北京" required>
+                    </div>
+                    <div class="form-group">
+                        <label>结束地 *</label>
+                        <input type="text" id="work_end_location" placeholder="例如：北京" required>
+                    </div>
+                    <button type="submit" class="btn">生成工作手册</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="result-section" id="resultSection" style="display: none;">
+            <h2>生成结果</h2>
+            <div class="result-content" id="resultContent"></div>
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p>正在生成手册内容...</p>
+            </div>
+            <button class="btn copy-btn" id="copyBtn" style="display: none;">
+                复制结果
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const resultSection = document.getElementById('resultSection');
+        const resultContent = document.getElementById('resultContent');
+        const loading = document.getElementById('loading');
+        const copyBtn = document.getElementById('copyBtn');
+
+        async function generateManual(type, data) {
+            resultSection.style.display = 'block';
+            resultContent.style.display = 'none';
+            loading.style.display = 'block';
+            copyBtn.style.display = 'none';
+
+            try {
+                const response = await fetch(`/api/generate_${type}_manual`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    resultContent.innerHTML = result.prompt;
+                    resultContent.style.display = 'block';
+                    copyBtn.style.display = 'block';
+                    resultSection.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    resultContent.innerHTML = '<p style="color: red;">生成失败，请重试</p>';
+                    resultContent.style.display = 'block';
+                }
+            } catch (error) {
+                resultContent.innerHTML = '<p style="color: red;">网络错误，请检查连接后重试</p>';
+                resultContent.style.display = 'block';
+            }
+
+            loading.style.display = 'none';
+        }
+
+        document.getElementById('guideManualForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                course_design: {
+                    name: document.getElementById('guide_name').value,
+                    theme: document.getElementById('guide_theme').value,
+                    age_group: document.getElementById('guide_age_group').value,
+                    duration: document.getElementById('guide_duration').value,
+                    location: document.getElementById('guide_location').value,
+                    season: document.getElementById('guide_season').value,
+                    guide_requirements: '具备相关专业背景',
+                    participant_ratio: '1:20'
+                }
+            };
+            await generateManual('guide', data);
+        });
+
+        document.getElementById('studyManualForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                line_name: document.getElementById('study_line_name').value,
+                destination: document.getElementById('study_destination').value,
+                days: parseInt(document.getElementById('study_days').value)
+            };
+            await generateManual('study', data);
+        });
+
+        document.getElementById('productManualForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                line_design: {
+                    name: document.getElementById('product_name').value,
+                    destination: document.getElementById('product_destination').value,
+                    origin: document.getElementById('product_origin').value,
+                    end_location: document.getElementById('product_end_location').value,
+                    price: document.getElementById('product_price').value,
+                    booking_info: '提前7天预订',
+                    cancellation_policy: '出发前3天可全额退款'
+                },
+                unit_name: document.getElementById('product_unit_name').value
+            };
+            await generateManual('product', data);
+        });
+
+        document.getElementById('workManualForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                line_design: {
+                    name: document.getElementById('work_line_name').value,
+                    destination: document.getElementById('work_destination').value,
+                    origin: document.getElementById('work_origin').value,
+                    end_location: document.getElementById('work_end_location').value,
+                    price: '待定',
+                    booking_info: '待定',
+                    cancellation_policy: '待定'
+                },
+                staff_name: document.getElementById('work_staff_name').value
+            };
+            await generateManual('work', data);
+        });
+
+        copyBtn.addEventListener('click', () => {
+            const text = resultContent.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                copyBtn.textContent = '已复制！';
+                setTimeout(() => {
+                    copyBtn.textContent = '复制结果';
+                }, 2000);
+            });
+        });
+    </script>
+
+    <script>
+        async function loadCurrentUser() {
+            try {
+                const response = await fetch('/api/current_user');
+                const data = await response.json();
+
+                if (data.success && data.user.role === 'admin') {
+                    document.getElementById('userManagementLink').style.display = 'block';
+                }
+            } catch (error) {
+                console.error('获取用户信息失败:', error);
+            }
+        }
+
+        loadCurrentUser();
+    </script>
+</body>
+</html>
