@@ -38,11 +38,13 @@ ai-stbook/
 │   ├── landing.html     # 广告引导页
 │   ├── auth.html       # 注册登录页面
 │   ├── index.html      # 首页
+│   ├── index_simple.html # 简化首页（用于EdgeOne Pages）
 │   ├── course_design.html # 课程设计页面
 │   ├── line_design.html   # 线路设计页面
 │   ├── manuals.html       # 手册生成页面
 │   ├── user_management.html # 用户管理页面
 │   └── settings.html     # 系统设置页面
+├── EDGEONE_DEPLOYMENT.md  # EdgeOne Pages部署指南
 └── 规范文件.pdf           # LB/T 094—2024规范文件
 ```
 
@@ -73,6 +75,14 @@ python app.py
 1. 访问 `http://127.0.0.1:5000`，系统会自动创建默认管理员账号
 2. 在注册页面创建第一个账号，该账号将自动成为管理员
 3. 使用管理员账号登录，可以在"用户管理"页面管理其他用户
+
+### EdgeOne Pages 部署
+
+如果遇到EdgeOne Pages 401错误，请访问简化版本：
+- 简化版本：`https://ai-stbook-dojubnezgo.edgeone.cool/simple`
+- 完整版本：`https://ai-stbook-dojubnezgo.edgeone.cool/`
+
+详细部署指南请参考 [EDGEONE_DEPLOYMENT.md](EDGEONE_DEPLOYMENT.md)
 
 ### 课程设计
 1. 访问"课程设计"页面
