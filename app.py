@@ -55,7 +55,19 @@ def index():
     """首页"""
     if 'user_id' in session:
         return render_template('index.html')
+    return render_template('index_simple.html')
+
+
+@app.route('/landing')
+def landing():
+    """广告引导页"""
     return render_template('landing.html')
+
+
+@app.route('/simple')
+def index_simple():
+    """简化首页（用于EdgeOne Pages部署）"""
+    return render_template('index_simple.html')
 
 
 @app.route('/auth')
